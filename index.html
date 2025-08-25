@@ -88,7 +88,7 @@
         }
 
         .companies .section-title,
-        .webapp .section-title {
+        .offer-engine .section-title {
             color: white;
         }
 
@@ -280,100 +280,20 @@
             color: #000;
         }
 
-        /* Node Engine Section */
-        .node-engine {
-            padding: 60px 0;
-            background: white;
-            width: 100%;
-        }
-
-        .node-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            margin-top: 3rem;
-            align-items: center;
-        }
-
-        .node-description {
-            background: #000;
-            color: white;
-            padding: 3rem;
-            border-radius: 20px;
-        }
-
-        .node-description h4 {
-            font-family: 'Syne', sans-serif;
-            font-size: 1.8rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            letter-spacing: -0.3px;
-        }
-
-        .node-description p {
-            font-size: 1.1rem;
-            line-height: 1.6;
-            margin-bottom: 2rem;
-        }
-
-        .node-features {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .feature-item {
-            background: rgba(255, 255, 255, 0.1);
-            padding: 1rem;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .feature-icon {
-            background: white;
-            color: #000;
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            flex-shrink: 0;
-        }
-
-        .node-images {
-            display: grid;
-            gap: 1rem;
-        }
-
-        .node-image {
-            width: 100%;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease;
-        }
-
-        .node-image:hover {
-            transform: scale(1.02);
-        }
-
-        /* WebApp Section */
-        .webapp {
-            padding: 40px 0 20px 0;
+        /* Offer Engine Section */
+        .offer-engine {
+            padding: 50px 0 20px 0;
             background: #000;
             color: white;
             width: 100%;
         }
 
-        .webapp-intro {
+        .engine-intro {
             text-align: center;
-            margin-bottom: 3rem;
+            margin-bottom: 4rem;
         }
 
-        .webapp-intro h3 {
+        .engine-intro h3 {
             font-family: 'Syne', sans-serif;
             font-size: 2.2rem;
             font-weight: 600;
@@ -382,78 +302,148 @@
             letter-spacing: -0.5px;
         }
 
-        .webapp-intro p {
+        .engine-intro p {
             font-size: 1.3rem;
             color: #ccc;
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
+            line-height: 1.6;
         }
 
-        .webapp-features {
+        .replacement-showcase {
+            margin-bottom: 4rem;
+        }
+
+        .replacement-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .replacement-header h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 0.8rem;
+        }
+
+        .replacement-header p {
+            color: #aaa;
+            font-size: 1.1rem;
+        }
+
+        .replacement-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 2rem;
             margin-bottom: 3rem;
         }
 
-        .webapp-feature {
+        .replacement-item {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: center;
             background: #111;
             padding: 2rem;
             border-radius: 15px;
-            text-align: center;
             border: 1px solid #333;
-            transition: transform 0.3s ease, background 0.3s ease;
         }
 
-        .webapp-feature:hover {
-            transform: translateY(-10px);
-            background: #222;
-        }
-
-        .webapp-icon {
-            background: white;
-            color: #000;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
+        .old-way, .new-way {
             display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 1.5rem;
-            margin: 0 auto 1rem auto;
+            flex-direction: column;
+            gap: 0.8rem;
+            text-align: center;
         }
 
-        .webapp-feature h4 {
+        .method-label {
             font-family: 'Syne', sans-serif;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             font-weight: 600;
-            margin-bottom: 0.5rem;
-            color: white;
         }
 
-        .webapp-feature p {
+        .old-way .method-label {
+            color: #ff6b6b;
+        }
+
+        .new-way .method-label {
+            color: #51cf66;
+        }
+
+        .method-desc {
             color: #ccc;
             font-size: 0.95rem;
+            line-height: 1.4;
         }
 
-        .webapp-demo {
+        .arrow {
+            font-size: 2rem;
+            color: #51cf66;
+            font-weight: bold;
+        }
+
+        .method-breakdown {
+            background: rgba(81, 207, 102, 0.1);
+            border: 1px solid rgba(81, 207, 102, 0.3);
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .method-combo h5 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #51cf66;
+            margin-bottom: 1rem;
+        }
+
+        .method-combo p {
+            color: #ddd;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .engine-showcase {
+            margin-bottom: 3rem;
+        }
+
+        .showcase-images {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .showcase-image {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .showcase-image:hover {
+            transform: scale(1.02);
+        }
+
+        .video-demo {
             background: #111;
-            padding: 2rem 0;
-            border-radius: 0;
-            border: none;
-            margin-top: 2rem;
+            padding: 3rem 0;
+            margin-top: 3rem;
             width: 100vw;
             margin-left: calc(-50vw + 50%);
         }
 
-        .webapp-demo-inner {
+        .video-demo-inner {
             max-width: 1400px;
             margin: 0 auto;
             padding: 0 20px;
         }
 
-        .webapp-demo h4 {
+        .video-demo h4 {
             font-family: 'Syne', sans-serif;
             font-size: 1.8rem;
             font-weight: 600;
@@ -462,14 +452,13 @@
             color: white;
         }
 
-        .webapp-frame {
+        .demo-video {
             width: 100%;
-            height: 90vh;
-            min-height: 800px;
+            height: auto;
+            max-height: 80vh;
             border-radius: 20px;
-            border: none;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
-            background: white;
+            background: #000;
         }
 
         /* Animations */
@@ -512,15 +501,25 @@
 
             .about,
             .companies,
-            .node-engine,
-            .webapp,
+            .offer-engine,
             .thank-you {
                 padding: 50px 0;
             }
 
-            .node-content {
+            .replacement-item {
                 grid-template-columns: 1fr;
-                gap: 2.5rem;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .arrow {
+                transform: rotate(90deg);
+                font-size: 1.5rem;
+            }
+
+            .showcase-images {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
             }
 
             .services {
@@ -528,22 +527,24 @@
                 gap: 1.5rem;
             }
 
-            .webapp-features {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
+            .engine-intro {
                 margin-bottom: 3rem;
             }
 
-            .webapp-intro {
-                margin-bottom: 3rem;
-            }
-
-            .webapp-intro h3 {
+            .engine-intro h3 {
                 font-size: 2rem;
             }
 
-            .webapp-intro p {
+            .engine-intro p {
                 font-size: 1.1rem;
+            }
+
+            .replacement-item {
+                padding: 1.5rem;
+            }
+
+            .method-breakdown {
+                padding: 2rem;
             }
 
             .logo-container {
@@ -557,14 +558,16 @@
                 max-height: 60px;
             }
 
-            .node-description,
-            .webapp-demo {
-                padding: 1.5rem;
+            .video-demo {
+                padding: 2rem 0;
             }
 
-            .webapp-frame {
-                height: 70vh;
-                min-height: 500px;
+            .video-demo-inner {
+                padding: 0 15px;
+            }
+
+            .demo-video {
+                max-height: 60vh;
                 border-radius: 15px;
             }
 
@@ -572,15 +575,7 @@
                 padding: 1.5rem;
             }
 
-            .webapp-feature {
-                padding: 1.5rem;
-            }
 
-            .webapp-icon {
-                width: 50px;
-                height: 50px;
-                font-size: 1.2rem;
-            }
 
             .thank-you-title {
                 font-size: 2.8rem;
@@ -635,32 +630,33 @@
 
             .about,
             .companies,
-            .node-engine,
-            .webapp,
+            .offer-engine,
             .thank-you {
                 padding: 40px 0;
             }
 
-            .webapp-frame {
-                height: 60vh;
-                min-height: 400px;
+            .demo-video {
+                max-height: 50vh;
                 border-radius: 10px;
             }
 
-            .node-description {
-                padding: 1.2rem;
+            .video-demo {
+                padding: 1.5rem 0;
             }
 
-            .webapp-demo {
-                padding: 1.2rem 0;
-            }
-
-            .webapp-demo-inner {
+            .video-demo-inner {
                 padding: 0 10px;
             }
 
-            .service-card,
-            .webapp-feature {
+            .replacement-item {
+                padding: 1.2rem;
+            }
+
+            .method-breakdown {
+                padding: 1.5rem;
+            }
+
+            .service-card {
                 padding: 1.2rem;
             }
 
@@ -698,11 +694,11 @@
                 font-size: 1rem;
             }
 
-            .webapp-intro h3 {
+            .engine-intro h3 {
                 font-size: 1.7rem;
             }
 
-            .webapp-intro p {
+            .engine-intro p {
                 font-size: 1rem;
             }
 
@@ -814,86 +810,72 @@
         </div>
     </section>
 
-    <!-- Node-Based Engine Section -->
-    <section class="node-engine">
+    <!-- 2Nabiji Offer Engine Section -->
+    <section class="offer-engine">
         <div class="container">
-            <h2 class="section-title">Node-Based Offer Engine</h2>
-            <div class="node-content">
-                <div class="node-description">
-                    <h4>🔧 Advanced Node-Based Workflow</h4>
-                    <p>Professional-grade offer creation using visual node programming for complete customization and control</p>
-                    <div class="node-features">
-                        <div class="feature-item">
-                            <div class="feature-icon">⚙</div>
-                            <span>Visual workflow designer with drag-and-drop nodes</span>
+            <h2 class="section-title">2Nabiji Offer Engine</h2>
+            
+            <div class="engine-intro">
+                <h3>🎯 100% Designer Replacement Solution</h3>
+                <p>Revolutionary AI-powered offer creation that completely eliminates the need for traditional designers. From concept to delivery, our dual-method approach handles everything designers used to do - but faster, cheaper, and more consistently.</p>
+            </div>
+
+            <div class="replacement-showcase">
+                <div class="replacement-header">
+                    <h4>💡 Why Designers Are Now Obsolete</h4>
+                    <p>Our AI system replaces every aspect of traditional design workflow</p>
+                </div>
+                
+                <div class="replacement-grid">
+                    <div class="replacement-item">
+                        <div class="old-way">
+                            <span class="method-label">❌ Old Way</span>
+                            <span class="method-desc">Hire expensive designers, wait weeks, endless revisions</span>
                         </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">🎯</div>
-                            <span>Granular control over every design element</span>
+                        <div class="arrow">→</div>
+                        <div class="new-way">
+                            <span class="method-label">✅ Our Way</span>
+                            <span class="method-desc">AI generates perfect offers in seconds, zero human input needed</span>
                         </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">🔄</div>
-                            <span>Reusable templates and modular components</span>
+                    </div>
+                    
+                    <div class="replacement-item">
+                        <div class="old-way">
+                            <span class="method-label">❌ Traditional</span>
+                            <span class="method-desc">Complex briefs, creative blocks, inconsistent quality</span>
                         </div>
-                        <div class="feature-item">
-                            <div class="feature-icon">📊</div>
-                            <span>Real-time preview and output manipulation</span>
+                        <div class="arrow">→</div>
+                        <div class="new-way">
+                            <span class="method-label">✅ AI-Powered</span>
+                            <span class="method-desc">Upload product data, get professional designs instantly</span>
                         </div>
                     </div>
                 </div>
-                <div class="node-images">
-                    <img src="Node Based Engine Images/Full Worflow.png" alt="Complete Node-Based Workflow" class="node-image">
-                    <img src="Node Based Engine Images/Close up on Workflow.png" alt="Detailed Workflow View" class="node-image">
-                    <img src="Node Based Engine Images/Final OutPut Manipulation.png" alt="Output Manipulation Interface" class="node-image">
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- WebApp Engine Section -->
-    <section class="webapp">
-        <div class="container">
-            <h2 class="section-title">Automated WebApp Engine</h2>
-            
-            <div class="webapp-intro">
-                <h3>⚡ Instant Offer Generation</h3>
-                <p>Lightning-fast offer creation through our intuitive web application - perfect for rapid deployment and bulk generation. Transform any product into stunning visual offers within seconds.</p>
-            </div>
-
-            <div class="webapp-features">
-                <div class="webapp-feature">
-                    <div class="webapp-icon">📤</div>
-                    <h4>Simple Upload</h4>
-                    <p>Upload product name and price through our streamlined interface</p>
-                </div>
-                <div class="webapp-feature">
-                    <div class="webapp-icon">🤖</div>
-                    <h4>AI Processing</h4>
-                    <p>Advanced AI analyzes and processes your product data intelligently</p>
-                </div>
-                <div class="webapp-feature">
-                    <div class="webapp-icon">🎨</div>
-                    <h4>Auto Generation</h4>
-                    <p>Beautiful visual assets are created automatically with professional designs</p>
-                </div>
-                <div class="webapp-feature">
-                    <div class="webapp-icon">📱</div>
-                    <h4>Instant Delivery</h4>
-                    <p>Download ready-to-use offers optimized for all platforms</p>
+                
+                <div class="method-breakdown">
+                    <div class="method-combo">
+                        <h5>🔧 Advanced Control + ⚡ Instant Automation</h5>
+                        <p>Node-based workflows for complex customization merged with one-click automation for bulk production. The perfect hybrid that replaces entire design teams.</p>
+                    </div>
                 </div>
             </div>
 
+            <div class="engine-showcase">
+                <div class="showcase-images">
+                    <img src="Node Based Engine Images/Full Worflow.png" alt="Complete Node-Based Workflow" class="showcase-image">
+                    <img src="Node Based Engine Images/Close up on Workflow.png" alt="Detailed Workflow View" class="showcase-image">
+                    <img src="Node Based Engine Images/Final OutPut Manipulation.png" alt="Output Manipulation Interface" class="showcase-image">
+                </div>
+            </div>
         </div>
         
-        <div class="webapp-demo">
-            <div class="webapp-demo-inner">
-                <h4>🚀 Live Demo - Try It Now</h4>
-                <iframe src="https://visual-deal-designer.lovable.app/" 
-                        class="webapp-frame" 
-                        title="Visual Deal Designer WebApp"
-                        frameborder="0"
-                        allowfullscreen>
-                </iframe>
+        <div class="video-demo">
+            <div class="video-demo-inner">
+                <h4>🎬 See It In Action</h4>
+                <video class="demo-video" controls autoplay muted loop>
+                    <source src="App Video/Offer Demo Video.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
             </div>
         </div>
 
