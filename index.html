@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buff Labs X 2Nabiji - AI-Powered Offer Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #000;
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: #000;
+            color: white;
+            position: relative;
+            width: 100%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            padding: 0 20px;
+            width: 100%;
+        }
+
+        .hero h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 6rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        /* About Section */
+        .about {
+            padding: 50px 0;
+            background: white;
+            width: 100%;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 3rem;
+            letter-spacing: -1px;
+            text-transform: uppercase;
+        }
+
+        .companies .section-title,
+        .webapp .section-title {
+            color: white;
+        }
+
+        .about-content {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .about-intro {
+            margin-bottom: 3rem;
+        }
+
+        .about-intro h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 0.8rem;
+            letter-spacing: -0.5px;
+        }
+
+        .about-intro p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid #e9ecef;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border-color: #ddd;
+        }
+
+        .service-card h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.3px;
+        }
+
+        .service-card p {
+            color: #555;
+            line-height: 1.7;
+            font-size: 1rem;
+        }
+
+        /* Companies Section */
+        .companies {
+            padding: 60px 0;
+            background: #000;
+            color: white;
+            width: 100%;
+        }
+
+        .logo-carousel {
+            overflow: hidden;
+            margin-top: 3rem;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px 0;
+            border-radius: 15px;
+        }
+
+        .logo-track {
+            display: flex;
+            animation: scroll 15s linear infinite;
+            gap: 3rem;
+            width: calc(200% + 6rem);
+        }
+
+        .logo-container {
+            height: 100px;
+            min-width: 200px;
+            background: white;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            flex-shrink: 0;
+        }
+
+        .company-logo {
+            max-width: 160px;
+            max-height: 60px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            filter: brightness(0.9);
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .logo-carousel:hover .logo-track {
+            animation-play-state: paused;
+        }
+
+        /* Thank You Section */
+        .thank-you {
+            padding: 80px 0;
+            background: white;
+            text-align: center;
+            width: 100%;
+        }
+
+        .thank-you-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .thank-you-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 600;
+            color: #000;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .thank-you-subtitle {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .thank-you-text {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .contact-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #000;
+        }
+
+        /* Node Engine Section */
+        .node-engine {
+            padding: 60px 0;
+            background: white;
+            width: 100%;
+        }
+
+        .node-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+            align-items: center;
+        }
+
+        .node-description {
+            background: #000;
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        .node-description h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.3px;
+        }
+
+        .node-description p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+
+        .node-features {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            background: white;
+            color: #000;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .node-images {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .node-image {
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .node-image:hover {
+            transform: scale(1.02);
+        }
+
+        /* WebApp Section */
+        .webapp {
+            padding: 40px 0 20px 0;
+            background: #000;
+            color: white;
+            width: 100%;
+        }
+
+        .webapp-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .webapp-intro h3 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .webapp-intro p {
+            font-size: 1.3rem;
+            color: #ccc;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .webapp-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .webapp-feature {
+            background: #111;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: transform 0.3s ease, background 0.3s ease;
+        }
+
+        .webapp-feature:hover {
+            transform: translateY(-10px);
+            background: #222;
+        }
+
+        .webapp-icon {
+            background: white;
+            color: #000;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin: 0 auto 1rem auto;
+        }
+
+        .webapp-feature h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        .webapp-feature p {
+            color: #ccc;
+            font-size: 0.95rem;
+        }
+
+        .webapp-demo {
+            background: #111;
+            padding: 2rem 0;
+            border-radius: 0;
+            border: none;
+            margin-top: 2rem;
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+        }
+
+        .webapp-demo-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .webapp-demo h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: white;
+        }
+
+        .webapp-frame {
+            width: 100%;
+            height: 90vh;
+            min-height: 800px;
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+            background: white;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h1 {
+                font-size: 3.2rem;
+                line-height: 1.1;
+                margin-bottom: 1rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.2rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+                margin-bottom: 2.5rem;
+            }
+
+            .about,
+            .companies,
+            .node-engine,
+            .webapp,
+            .thank-you {
+                padding: 50px 0;
+            }
+
+            .node-content {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .webapp-features {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin-bottom: 3rem;
+            }
+
+            .webapp-intro {
+                margin-bottom: 3rem;
+            }
+
+            .webapp-intro h3 {
+                font-size: 2rem;
+            }
+
+            .webapp-intro p {
+                font-size: 1.1rem;
+            }
+
+            .logo-container {
+                height: 90px;
+                min-width: 160px;
+                padding: 15px;
+            }
+
+            .company-logo {
+                max-width: 130px;
+                max-height: 60px;
+            }
+
+            .node-description,
+            .webapp-demo {
+                padding: 1.5rem;
+            }
+
+            .webapp-frame {
+                height: 70vh;
+                min-height: 500px;
+                border-radius: 15px;
+            }
+
+            .service-card {
+                padding: 1.5rem;
+            }
+
+            .webapp-feature {
+                padding: 1.5rem;
+            }
+
+            .webapp-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+
+            .thank-you-title {
+                font-size: 2.8rem;
+                margin-bottom: 1rem;
+            }
+
+            .thank-you-subtitle {
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+
+            .thank-you-text {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 2rem;
+                align-items: center;
+            }
+
+            .contact-item {
+                align-items: center;
+                text-align: center;
+            }
+        }
+
+        /* Extra small phones */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .hero {
+                padding: 40px 0;
+            }
+
+            .hero h1 {
+                font-size: 2.4rem;
+                line-height: 1.2;
+            }
+
+            .hero .subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+
+            .about,
+            .companies,
+            .node-engine,
+            .webapp,
+            .thank-you {
+                padding: 40px 0;
+            }
+
+            .webapp-frame {
+                height: 60vh;
+                min-height: 400px;
+                border-radius: 10px;
+            }
+
+            .node-description {
+                padding: 1.2rem;
+            }
+
+            .webapp-demo {
+                padding: 1.2rem 0;
+            }
+
+            .webapp-demo-inner {
+                padding: 0 10px;
+            }
+
+            .service-card,
+            .webapp-feature {
+                padding: 1.2rem;
+            }
+
+            .logo-container {
+                height: 70px;
+                min-width: 140px;
+                padding: 10px;
+            }
+
+            .company-logo {
+                max-width: 120px;
+                max-height: 50px;
+            }
+
+            .thank-you-title {
+                font-size: 2.2rem;
+                margin-bottom: 1rem;
+            }
+
+            .thank-you-subtitle {
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+            }
+
+            .thank-you-text {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .contact-info {
+                gap: 1.5rem;
+            }
+
+            .contact-value {
+                font-size: 1rem;
+            }
+
+            .webapp-intro h3 {
+                font-size: 1.7rem;
+            }
+
+            .webapp-intro p {
+                font-size: 1rem;
+            }
+
+            .about-intro h3 {
+                font-size: 1.8rem;
+            }
+
+            .about-intro p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Buff Labs × 2Nabiji</h1>
+                <p class="subtitle">Revolutionizing Offer Generation with AI-Powered Solutions</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Buff Labs Section -->
+    <section class="about">
+        <div class="container">
+            <h2 class="section-title">About Buff Labs</h2>
+            <div class="about-content">
+                <div class="about-intro">
+                    <h3>AI First Content Agency</h3>
+                    <p>Transforming businesses through cutting-edge artificial intelligence solutions</p>
+                </div>
+            </div>
+            <div class="services">
+                <div class="service-card">
+                    <h4>Visual AI Solutions</h4>
+                    <p>Social media content automation, Image Models trained on company's data, Visual assets generation in bulk to replace photoshoots</p>
+                </div>
+                <div class="service-card">
+                    <h4>Video AI Solutions</h4>
+                    <p>Teasers, Commercials, Animation, Full Scale production, including sound generation and voice generation</p>
+                </div>
+                <div class="service-card">
+                    <h4>Custom AI Solutions</h4>
+                    <p>AI Avatars, AI Chatbots, Automations</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Companies Section -->
+    <section class="companies">
+        <div class="container">
+            <h2 class="section-title">Trusted by Leading Companies</h2>
+            <div class="logo-carousel">
+                <div class="logo-track">
+                    <div class="logo-container">
+                        <img src="Logos/Subway_2016_logo.svg.png" alt="Subway" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/Wendy's_logo_2012.svg" alt="Wendy's" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/Dunkin-Logo.png" alt="Dunkin'" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/teliani veli logo.png" alt="Teliani Valley" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/alta logo.svg" alt="Alta" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/elit-electronics.png" alt="Elit Electronics" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/aldagi logo.svg" alt="Aldagi" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/ველი.jpg" alt="Veli" class="company-logo">
+                    </div>
+                    <!-- Duplicate set for seamless loop -->
+                    <div class="logo-container">
+                        <img src="Logos/Subway_2016_logo.svg.png" alt="Subway" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/Wendy's_logo_2012.svg" alt="Wendy's" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/Dunkin-Logo.png" alt="Dunkin'" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/teliani veli logo.png" alt="Teliani Valley" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/alta logo.svg" alt="Alta" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/elit-electronics.png" alt="Elit Electronics" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/aldagi logo.svg" alt="Aldagi" class="company-logo">
+                    </div>
+                    <div class="logo-container">
+                        <img src="Logos/ველი.jpg" alt="Veli" class="company-logo">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Node-Based Engine Section -->
+    <section class="node-engine">
+        <div class="container">
+            <h2 class="section-title">Node-Based Offer Engine</h2>
+            <div class="node-content">
+                <div class="node-description">
+                    <h4>🔧 Advanced Node-Based Workflow</h4>
+                    <p>Professional-grade offer creation using visual node programming for complete customization and control</p>
+                    <div class="node-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">⚙</div>
+                            <span>Visual workflow designer with drag-and-drop nodes</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🎯</div>
+                            <span>Granular control over every design element</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">🔄</div>
+                            <span>Reusable templates and modular components</span>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">📊</div>
+                            <span>Real-time preview and output manipulation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="node-images">
+                    <img src="Node Based Engine Images/Full Worflow.png" alt="Complete Node-Based Workflow" class="node-image">
+                    <img src="Node Based Engine Images/Close up on Workflow.png" alt="Detailed Workflow View" class="node-image">
+                    <img src="Node Based Engine Images/Final OutPut Manipulation.png" alt="Output Manipulation Interface" class="node-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WebApp Engine Section -->
+    <section class="webapp">
+        <div class="container">
+            <h2 class="section-title">Automated WebApp Engine</h2>
+            
+            <div class="webapp-intro">
+                <h3>⚡ Instant Offer Generation</h3>
+                <p>Lightning-fast offer creation through our intuitive web application - perfect for rapid deployment and bulk generation. Transform any product into stunning visual offers within seconds.</p>
+            </div>
+
+            <div class="webapp-features">
+                <div class="webapp-feature">
+                    <div class="webapp-icon">📤</div>
+                    <h4>Simple Upload</h4>
+                    <p>Upload product name and price through our streamlined interface</p>
+                </div>
+                <div class="webapp-feature">
+                    <div class="webapp-icon">🤖</div>
+                    <h4>AI Processing</h4>
+                    <p>Advanced AI analyzes and processes your product data intelligently</p>
+                </div>
+                <div class="webapp-feature">
+                    <div class="webapp-icon">🎨</div>
+                    <h4>Auto Generation</h4>
+                    <p>Beautiful visual assets are created automatically with professional designs</p>
+                </div>
+                <div class="webapp-feature">
+                    <div class="webapp-icon">📱</div>
+                    <h4>Instant Delivery</h4>
+                    <p>Download ready-to-use offers optimized for all platforms</p>
+                </div>
+            </div>
+
+        </div>
+        
+        <div class="webapp-demo">
+            <div class="webapp-demo-inner">
+                <h4>🚀 Live Demo - Try It Now</h4>
+                <iframe src="https://visual-deal-designer.lovable.app/" 
+                        class="webapp-frame" 
+                        title="Visual Deal Designer WebApp"
+                        frameborder="0"
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+
+    <!-- Thank You Section -->
+    <section class="thank-you">
+        <div class="container">
+            <div class="thank-you-content">
+                <h2 class="thank-you-title">Thank You</h2>
+                <p class="thank-you-subtitle">Ready to Transform Your Business with AI?</p>
+                <p class="thank-you-text">Let's create something amazing together. Contact Buff Labs today to discuss your next AI-powered project.</p>
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <span class="contact-label">Emails:</span>
+                        <span class="contact-value">ls@bufflabs.ai | jk@bufflabs.ai</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-label">Partnership:</span>
+                        <span class="contact-value">2nabiji.com</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
